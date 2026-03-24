@@ -1,13 +1,18 @@
 
 
+using Microsoft.AspNetCore.Authentication.Cookies;
 using ProjetoLoja.Repositorio;
 
 var builder = WebApplication.CreateBuilder(args);
 
 
 //INJEÇÃO DE DEPENDÊNCIA
-builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
-
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Usuario/Login";
+        options.AccessDeniedPath = "/Usuario/AcessoNegado";
+    });
 
 
 

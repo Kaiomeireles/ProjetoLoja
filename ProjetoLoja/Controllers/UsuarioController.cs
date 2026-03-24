@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
-using ProjetoLoja.Interfaces;
 using ProjetoLoja.Models;
 using ProjetoLoja.Repositorio;
 using System.Security.Claims;
